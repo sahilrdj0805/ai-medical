@@ -1,0 +1,463 @@
+/* Same base as home.css */
+
+
+    /* RESET */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: black;
+      color: white;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      text-decoration: none;
+    }
+
+    /* Particle Background Layer */
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: radial-gradient(circle at top,  #1a1a1a,#0d0d0d);
+    }/* HEADER */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 5%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid rgba(0, 255, 204, 0.2);
+  box-sizing: border-box;
+}
+
+/* Logo + Title */
+header h1 {
+  display: flex;
+  align-items: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #00ffcc, #ff00ff, #00ffff, #ff00ff);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientFlow 6s infinite linear;
+}
+
+header h1 .logo {
+  margin-right: 0.8rem;
+  display: flex;
+  align-items: center;
+  
+}
+
+
+header h1 img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+/* Navigation Links */
+header nav a {
+  margin-left: 2rem;
+  text-decoration: none;
+  color: #ddd;
+  font-weight: 500;
+  transition: color 0.3s;
+  position: relative;
+}
+
+header nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, #00ffcc, #ff00ff);
+  transition: width 0.3s;
+}
+
+header nav a:hover {
+  color: #00ffcc;
+}
+
+header nav a:hover::after {
+  width: 100%;
+}
+
+/* Gradient Animation */
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    padding: 1rem 2rem;
+  }
+  header nav {
+    margin-top: 0.8rem;
+  }
+  header nav a {
+    margin-left: 1rem;
+  }
+}
+
+
+    /* HERO */
+    .hero {
+  /* HERO */
+  height: 100vh;
+  display: flex;
+  flex-direction: column;  /* stack vertically */
+  align-items: center;     /* center horizontally */
+  justify-content: center; /* center vertically */
+  padding: 0 8%;
+  position: relative;
+  text-align: center;      /* center the text inside */
+    }
+.hero-text {
+  max-width: 1000px;
+  margin-top: 1rem; /* spacing below the image */
+  animation: fadeUp 1.5s ease forwards;
+}
+
+    .hero-text h2 {
+      font-size: 70px;
+      line-height: 1.2;
+      font-family:"Calibri",'Gill Sans', 'Gill Sans MT', 'Trebuchet MS', sans-serif;
+      background: linear-gradient(90deg,#84ff00,#ff00ff,#00ffcc,#ff0080);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 300% 300%;
+      animation: gradientFlow 8s infinite linear;
+    }
+    .hero-text p {
+      margin: 1rem 0;
+      font-size: 1.4rem;
+      color: rgba(255, 217, 0, 0.782);
+     
+      line-height: 35px;
+    }
+    .hero-text .explore {
+      padding: 0.9rem 2rem;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      background: linear-gradient(to right,#00ffcc,#ff00ff);
+      color: white;
+      animation: glowPulse 2s infinite alternate;
+      position: relative;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+    .hero-text  .explore::before {
+      content: "";
+      position: absolute;
+      top:0;left:-100%;
+      width:100%;height:100%;
+      background: linear-gradient(120deg,transparent,rgba(255,255,255,0.6),transparent);
+      animation: shine 2s infinite;
+    }
+      /* NEON BUTTON LIKE HERO EXPLORE */
+.btn {
+  padding: 0.6rem 2rem;
+  font-size: 1.3rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  background: linear-gradient(to right, #00ffcc, #ff00ff);
+  color: white;
+  animation: glowPulse 2s infinite alternate;
+  position: relative;
+  overflow: hidden;
+  margin-top: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Shiny moving light effect */
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  animation: shine 2s infinite;
+}
+
+/* Glow pulse animation */
+@keyframes glowPulse {
+  0% { box-shadow: 0 0 5px #00ffcc, 0 0 10px #ff00ff; }
+  50% { box-shadow: 0 0 10px #00ffcc, 0 0 20px #ff00ff; }
+  100% { box-shadow: 0 0 5px #00ffcc, 0 0 10px #ff00ff; }
+}
+
+/* Shine animation */
+@keyframes shine {
+  0% { left: -100%; }
+  50% { left: 100%; }
+  100% { left: 100%; }
+}
+
+/* Optional: Hover effect */
+.btn:hover {
+  transform: scale(1.05);
+}
+
+   
+
+
+    .hero-img {
+      position: relative;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 0 50px #00ffcc88, 0 0 80px #ff00ff88;
+      animation: float 6s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* PREVIEW */
+    .preview-container {
+      margin: 5rem auto;
+      max-width: 1000px;
+      padding: 1.5rem;
+      border-radius: 20px;
+      backdrop-filter: blur(20px);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transform: perspective(1200px) rotateY(5deg);
+      box-shadow: 0 0 40px #00ffcc55, 0 0 80px #ff00ff55;
+     
+    }
+    .preview-container img {
+      width: 100%;
+      height: 500px;
+      border-radius: 20px;
+      display: block;
+    }
+
+    /* SHOWCASE */
+    .showcase {
+      padding: 5rem 8%;
+      text-align: center;
+    }
+    .showcase h2 {
+      font-size: 2.8rem;
+      margin-bottom: 3rem;
+      background: linear-gradient(to right,#00ffcc,#ff00ff,#00ffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 6s infinite linear;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: left;
+      transition: all 0.5s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card:hover {
+      transform: translateY(-15px) scale(1.05);
+      box-shadow: 0 0 40px #00ffcc88,0 0 80px #ff00ff88;
+    }
+    .card img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 1rem;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: rgba(0,0,0,0.7);
+      color: #aaa;
+    }
+
+    /* KEYFRAMES */
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    @keyframes glowPulse {
+      from { box-shadow: 0 0 10px #00ffcc; }
+      to { box-shadow: 0 0 30px #ff00ff; }
+    }
+    @keyframes shine {
+      from { left:-100%; }
+      to { left:200%; }
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(50px); }
+      to { opacity:1; transform: translateY(0); }
+    }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: black;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* Particle Background */
+#particles-js {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: radial-gradient(circle at top, #1a1a1a,#0d0d0d);
+}
+
+/* Dashboard Box */
+.dashboard {
+  margin-top: 120px;
+  text-align: center;
+}
+.dashboard h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(90deg,#00ffcc,#ff00ff,#00ffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.consultation-box {
+  max-width: 600px;
+  margin: auto;
+  padding: 2rem;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  text-align: center;
+}
+.consultation-box .empty {
+  color: #bbb;
+  margin-bottom: 1rem;
+}
+
+/* Doctors Grid */
+.doctors {
+  margin: 4rem auto;
+  text-align: center;
+}
+.doctors h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  background: linear-gradient(to right,#00ffcc,#ff00ff,#00ffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  padding: 0 2rem;
+}
+.doctor-card {
+  background: rgba(255,255,255,0.05);
+  padding: 1rem;
+  border-radius: 12px;
+  text-align: center;
+  transition: 0.3s;
+}
+.doctor-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.doctor-card h3 {
+  margin: 0.8rem 0 0.4rem;
+}
+.doctor-card p {
+  color: #aaa;
+  font-size: 0.9rem;
+}
+.doctor-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 0 25px #00ffcc88, 0 0 40px #ff00ff88;
+}
+/* Popup Modal */
+.modal {
+  display: none; /* hidden by default */
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  width: 400px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.modal-content h2 {
+  margin-bottom: 15px;
+}
+
+.modal-content textarea {
+  width: 100%;
+  height: 100px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px;
+  resize: none;
+  margin-bottom: 15px;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn.cancel {
+  background: #ccc;
+}
+
+.btn.next {
+  background: #00b894;
+  color: white;
+}
+
+.suggested-doctor {
+  margin-top: 20px;
+}

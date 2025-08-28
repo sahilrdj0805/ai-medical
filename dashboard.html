@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AvengeAI - Dashboard</title>
+  <link rel="stylesheet" href="./style/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+</head>
+<body>
+  <!-- Particle Background -->
+  <div id="particles-js"></div>
+
+  <!-- Header -->
+  <header>
+    <h1><span class="logo">⚡</span> AvengeAI</h1>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="#">History</a>
+      <a href="#">Pricing</a>
+      <a href="#">Profile</a>
+    </nav>
+  </header>
+
+  <!-- Dashboard Section -->
+  <section class="dashboard">
+    <h2>My Dashboard</h2>
+    <div class="consultation-box">
+      <p class="empty">No Recent Consultations</p>
+      <button class="btn">+ Start a Consultation</button>
+    </div>
+  </section>
+  <!-- Consultation Popup -->
+<div id="consultation-modal" class="modal">
+  <div class="modal-content">
+    <h2>Add Basic Details</h2>
+    <textarea id="consultation-text" placeholder="Describe your health issue..."></textarea>
+    <div class="modal-buttons">
+      <button id="cancel-btn" class="btn cancel">Cancel</button>
+      <button id="next-btn" class="btn next">Next</button>
+    </div>
+    <div id="suggested-doctor" class="suggested-doctor"></div>
+  </div>
+</div>
+
+
+  <!-- Doctors Section -->
+  <section class="doctors">
+    <h2>AI Specialist Doctors</h2>
+    <div id="doctors-container" class="doctors-grid">
+      <!-- Rendered by dashboard.js -->
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 AvengeAI. All rights reserved.</p>
+  </footer>
+
+  <!-- Particles init -->
+  <script>
+    particlesJS("particles-js", {
+      "particles": {
+        "number": { "value": 100 },
+        "size": { "value": 3 },
+        "move": { "speed": 2 },
+        "line_linked": { "enable": true, "color": "#00ffcc" },
+        "color": { "value": "#ff00ff" }
+      }
+    });
+  </script>
+
+  <!-- Import your module scripts -->
+  <script type="module" src="./js/dashboard.js"></script>
+</body>
+</html>
